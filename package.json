@@ -1,9 +1,33 @@
 {
-  "name": "streamdeck-pomodoro",
+  "name": "pomodorodeck",
   "version": "1.0.0",
-  "description": "Simple one-button Pomodoro Timer plugin for Elgato Stream Deck",
+  "description": "Simple one-button Pomodoro Timer plugin for Elgato Stream Deck (macOS and Windows)",
+  "license": "MIT",
   "private": true,
   "type": "module",
+  "homepage": "https://github.com/CyrilMatrosov/PomodoroDeck#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CyrilMatrosov/PomodoroDeck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CyrilMatrosov/PomodoroDeck/issues"
+  },
+  "keywords": [
+    "elgato",
+    "stream-deck",
+    "streamdeck",
+    "stream-deck-plugin",
+    "streamdeck-plugin",
+    "stream-deck-neo",
+    "pomodoro",
+    "pomodoro-timer",
+    "focus-timer",
+    "productivity",
+    "timer",
+    "macos",
+    "windows"
+  ],
   "scripts": {
     "build": "rollup -c",
     "watch": "rollup -c -w",

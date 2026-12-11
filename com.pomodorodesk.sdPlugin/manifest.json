@@ -3,6 +3,7 @@
   "Name": "Pomodoro Timer",
   "Version": "1.0.0.0",
   "Author": "CyrilMatrosov",
+  "URL": "https://github.com/CyrilMatrosov/PomodoroDeck",
   "Description": "Simple one-button Pomodoro Timer with configurable session durations, reset on click while running, and built-in alarm sound.",
   "Category": "Pomodoro Timer",
   "CategoryIcon": "imgs/plugin/category-icon",
