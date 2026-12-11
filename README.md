@@ -2,6 +2,14 @@
 
 A simple one-button Pomodoro Timer plugin for Elgato Stream Deck (compatible with Stream Deck 7.1+ on macOS and Windows).
 
+## Screenshots
+
+### Stream Deck Key States
+![PomodoroDesk Stream Deck Key States](docs/screenshots/key-states.png)
+
+### Settings Panel (Property Inspector)
+![PomodoroDesk Settings Panel](docs/screenshots/settings-panel.png)
+
 ## Features
 
 - **One-button control**:
