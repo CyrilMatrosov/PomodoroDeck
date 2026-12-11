@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+com.pomodorodesk.sdPlugin/logs/
+com.pomodorodesk.sdPlugin/bin/*.map
+*.streamDeckPlugin
+!dist/*.streamDeckPlugin

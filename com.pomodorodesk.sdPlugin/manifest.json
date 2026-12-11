@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "Pomodoro Timer",
+  "Version": "1.0.0.0",
+  "Author": "CyrilMatrosov",
+  "Description": "Simple one-button Pomodoro Timer with configurable session durations, reset on click while running, and built-in alarm sound.",
+  "Category": "Pomodoro Timer",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "Icon": "imgs/plugin/marketplace",
+  "CodePath": "bin/plugin.js",
+  "UUID": "com.pomodorodesk",
+  "SDKVersion": 2,
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "Name": "Pomodoro Timer",
+      "UUID": "com.pomodorodesk.timer",
+      "Icon": "imgs/actions/pomodoro/icon",
+      "Tooltip": "One-button Pomodoro Timer. Click to start or reset the current session; hold to skip to the next session.",
+      "PropertyInspectorPath": "ui/pomodoro-pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/pomodoro/key",
+          "TitleAlignment": "middle"
+        }
+      ]
+    }
+  ]
+}

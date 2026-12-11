@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer Settings</title>
+    <script src="sdpi-components.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 4px 0 12px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #d8d8d8;
+      }
+
+      .section-heading {
+        margin: 10px 16px 4px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #3a3a3a;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .section-heading:first-child {
+        margin-top: 2px;
+      }
+
+      .button-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .button-row sdpi-button {
+        flex: 1;
+      }
+
+      .hint {
+        margin: 6px 16px 0;
+        font-size: 11px;
+        line-height: 1.45;
+        color: #9ca3af;
+      }
+
+      .hint strong {
+        color: #d8d8d8;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section-heading">Session Durations (Minutes)</div>
+
+    <sdpi-item label="Work">
+      <sdpi-textfield
+        setting="workMinutes"
+        placeholder="25"
+        default="25"
+      ></sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Short Break">
+      <sdpi-textfield
+        setting="shortBreakMinutes"
+        placeholder="5"
+        default="5"
+      ></sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Long Break">
+      <sdpi-textfield
+        setting="longBreakMinutes"
+        placeholder="15"
+        default="15"
+      ></sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Work Sessions">
+      <sdpi-range
+        setting="sessionsBeforeLongBreak"
+        min="1"
+        max="12"
+        step="1"
+        default="4"
+        showlabels
+      ></sdpi-range>
+    </sdpi-item>
+
+    <sdpi-item label="Auto-Start">
+      <sdpi-checkbox
+        setting="autoStartNext"
+        label="Start next session automatically"
+      ></sdpi-checkbox>
+    </sdpi-item>
+
+    <sdpi-item label="Device Locked">
+      <sdpi-checkbox
+        setting="pauseOnLock"
+        label="Pause when locked, resume on unlock"
+      ></sdpi-checkbox>
+    </sdpi-item>
+
+    <div class="section-heading">Colors</div>
+
+    <sdpi-item label="Work">
+      <sdpi-color
+        id="work-color"
+        setting="workColor"
+        default="#ef4444"
+      ></sdpi-color>
+    </sdpi-item>
+
+    <sdpi-item label="Short Break">
+      <sdpi-color
+        id="short-break-color"
+        setting="shortBreakColor"
+        default="#22c55e"
+      ></sdpi-color>
+    </sdpi-item>
+
+    <sdpi-item label="Long Break">
+      <sdpi-color
+        id="long-break-color"
+        setting="longBreakColor"
+        default="#3b82f6"
+      ></sdpi-color>
+    </sdpi-item>
+
+    <sdpi-item label="Background">
+      <sdpi-color
+        id="background-color"
+        setting="backgroundColor"
+        default="#000000"
+      ></sdpi-color>
+    </sdpi-item>
+
+    <sdpi-item label="Color Actions">
+      <div class="button-row">
+        <sdpi-button id="reset-background">Reset Background</sdpi-button>
+        <sdpi-button id="reset-colors">Reset All Colors</sdpi-button>
+      </div>
+    </sdpi-item>
+
+    <div class="section-heading">Alarm Sound</div>
+
+    <sdpi-item label="End Alarm">
+      <sdpi-checkbox
+        setting="soundEnabled"
+        label="Play alarm when session ends"
+        default="true"
+      ></sdpi-checkbox>
+    </sdpi-item>
+
+    <sdpi-item label="Volume">
+      <sdpi-range
+        setting="soundVolume"
+        min="0"
+        max="100"
+        step="5"
+        default="80"
+        showlabels
+      >
+        <span slot="min">0%</span>
+        <span slot="max">100%</span>
+      </sdpi-range>
+    </sdpi-item>
+
+    <sdpi-item label="Work End Sound">
+      <sdpi-file
+        id="work-sound"
+        setting="workSoundPath"
+        accept=".wav,.mp3,.m4a,.aiff,.caf"
+      ></sdpi-file>
+    </sdpi-item>
+
+    <sdpi-item label="Work Actions">
+      <div class="button-row">
+        <sdpi-button id="test-work-sound">Test Work</sdpi-button>
+        <sdpi-button id="default-work-sound">Use Default</sdpi-button>
+      </div>
+    </sdpi-item>
+
+    <sdpi-item label="Relax End Sound">
+      <sdpi-file
+        id="relax-sound"
+        setting="relaxSoundPath"
+        accept=".wav,.mp3,.m4a,.aiff,.caf"
+      ></sdpi-file>
+    </sdpi-item>
+
+    <sdpi-item label="Relax Actions">
+      <div class="button-row">
+        <sdpi-button id="test-relax-sound">Test Relax</sdpi-button>
+        <sdpi-button id="default-relax-sound">Use Default</sdpi-button>
+      </div>
+    </sdpi-item>
+
+    <div class="hint">
+      Leave either sound empty to use its built-in default alarm (Work and Relax each have distinct default chimes).
+    </div>
+
+    <div class="section-heading">Timer Controls</div>
+
+    <sdpi-item label="Quick Actions">
+      <div class="button-row">
+        <sdpi-button id="skip-section">Skip Section</sdpi-button>
+        <sdpi-button id="reset-cycle">Reset Cycle</sdpi-button>
+      </div>
+    </sdpi-item>
+
+    <div class="hint">
+      <strong>Button Click:</strong> Starts the timer, resets the current section if already running, or silences the alarm.<br />
+      <strong>Button Hold (0.7s):</strong> Skips to the next section.
+    </div>
+
+    <script>
+      function sendEvent(eventName) {
+        if (window.SDPIComponents && window.SDPIComponents.streamDeckClient) {
+          window.SDPIComponents.streamDeckClient.send("sendToPlugin", {
+            event: eventName
+          });
+        }
+      }
+
+      function onClick(id, handler) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("click", handler);
+        }
+      }
+
+      function setColorPicker(id, hex) {
+        const el = document.getElementById(id);
+        if (!el || typeof hex !== "string") return;
+        el.value = hex;
+        const nativeInput = el.shadowRoot && el.shadowRoot.querySelector("input");
+        if (nativeInput) {
+          nativeInput.value = hex;
+        }
+      }
+
+      const DEFAULT_COLORS = [
+        ["work-color", "#ef4444", "workColor"],
+        ["short-break-color", "#22c55e", "shortBreakColor"],
+        ["long-break-color", "#3b82f6", "longBreakColor"],
+        ["background-color", "#000000", "backgroundColor"]
+      ];
+
+      onClick("test-work-sound", () => sendEvent("testWorkSound"));
+      onClick("default-work-sound", () => {
+        const el = document.getElementById("work-sound");
+        if (el) el.value = "";
+        sendEvent("clearWorkSound");
+      });
+
+      onClick("test-relax-sound", () => sendEvent("testRelaxSound"));
+      onClick("default-relax-sound", () => {
+        const el = document.getElementById("relax-sound");
+        if (el) el.value = "";
+        sendEvent("clearRelaxSound");
+      });
+
+      onClick("skip-section", () => sendEvent("skipSection"));
+      onClick("reset-cycle", () => sendEvent("resetCycle"));
+
+      onClick("reset-background", () => {
+        setColorPicker("background-color", "#000000");
+        sendEvent("resetBackgroundColor");
+      });
+
+      onClick("reset-colors", () => {
+        for (const [id, hex] of DEFAULT_COLORS) {
+          setColorPicker(id, hex);
+        }
+        sendEvent("resetColors");
+      });
+
+      // Keep native color picker swatches visually synced when settings arrive from the plugin
+      if (
+        window.SDPIComponents &&
+        window.SDPIComponents.streamDeckClient &&
+        window.SDPIComponents.streamDeckClient.didReceiveSettings
+      ) {
+        window.SDPIComponents.streamDeckClient.didReceiveSettings.subscribe(
+          (ev) => {
+            const settings = ev && ev.payload && ev.payload.settings;
+            if (!settings) return;
+            for (const [id, fallback, key] of DEFAULT_COLORS) {
+              setColorPicker(id, settings[key] || fallback);
+            }
+          }
+        );
+      }
+    </script>
+  </body>
+</html>

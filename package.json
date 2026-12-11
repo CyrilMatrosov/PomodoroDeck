@@ -1,0 +1,27 @@
+{
+  "name": "streamdeck-pomodoro",
+  "version": "1.0.0",
+  "description": "Simple one-button Pomodoro Timer plugin for Elgato Stream Deck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "generate:assets": "node scripts/generate-alarm.mjs && node scripts/generate-icons.mjs",
+    "pack": "npx --yes @elgato/cli pack com.pomodorodesk.sdPlugin -o dist --force",
+    "install:plugin": "node scripts/install-plugin.mjs"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "^3.0.7"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.3",
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@rollup/plugin-typescript": "^12.1.2",
+    "@types/node": "^20.17.0",
+    "rollup": "^4.39.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.8.3"
+  }
+}
